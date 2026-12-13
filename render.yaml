@@ -1,0 +1,21 @@
+services:
+  - type: web
+    name: minevia
+    runtime: node
+    plan: starter            # a persistent disk needs a paid plan; free plans lose data on restart
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /api/meta
+    envVars:
+      - key: NODE_VERSION
+        value: 20
+      - key: DATA_DIR
+        value: /var/data
+      - key: OWNER_USERNAME
+        value: MineviaOwner
+      - key: OWNER_PASSWORD
+        sync: false          # you will be asked for this value when creating the service
+    disk:
+      name: minevia-data
+      mountPath: /var/data
+      sizeGB: 1
